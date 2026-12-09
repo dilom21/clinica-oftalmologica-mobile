@@ -1,3 +1,5 @@
+import '../../mediciones_oftalmologicas/pages/mis_mediciones_page.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/storage/token_storage.dart';
@@ -12,11 +14,7 @@ import 'consulta_clinica_detalle_page.dart';
 /// El detalle de cada consulta se abre con los datos ya recibidos: no hay
 /// una segunda petición ni un identificador de otro paciente.
 class InformacionClinicaPage extends StatefulWidget {
-  const InformacionClinicaPage({
-    super.key,
-    this.servicio,
-    this.alCerrarSesion,
-  });
+  const InformacionClinicaPage({super.key, this.servicio, this.alCerrarSesion});
 
   final InformacionClinicaService? servicio;
 
@@ -48,6 +46,7 @@ class _InformacionClinicaPageState extends State<InformacionClinicaPage> {
 
   Future<void> _cargar() async {
     setState(() {
+      _informacion = null;
       _cargando = true;
       _error = null;
     });
@@ -114,7 +113,37 @@ class _InformacionClinicaPageState extends State<InformacionClinicaPage> {
           style: TextStyle(fontWeight: FontWeight.w700),
         ),
       ),
-      body: _cuerpo(),
+      body: Column(
+        children: [
+          Wrap(
+            children: [
+              TextButton(
+                onPressed: () async {
+                  await Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const MisMedicionesPage(),
+                    ),
+                  );
+                  if (mounted) _cargar();
+                },
+                child: const Text('Mis mediciones'),
+              ),
+              TextButton(
+                onPressed: () async {
+                  await Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const MisMedicionesPage(evolucion: true),
+                    ),
+                  );
+                  if (mounted) _cargar();
+                },
+                child: const Text('Mi evolución visual'),
+              ),
+            ],
+          ),
+          Expanded(child: _cuerpo()),
+        ],
+      ),
     );
   }
 
@@ -325,10 +354,7 @@ class _Tarjeta extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(16),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: child,
-          ),
+          child: Padding(padding: const EdgeInsets.all(16), child: child),
         ),
       ),
     );

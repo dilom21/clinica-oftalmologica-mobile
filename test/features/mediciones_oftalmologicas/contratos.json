@@ -1,0 +1,213 @@
+{
+  "paciente_lista": {
+    "items": [
+      {
+        "id": 2,
+        "consulta_clinica_id": 1,
+        "tipo_medicion": "AGUDEZA_VISUAL",
+        "ojo": "OI",
+        "fecha_medicion": "2026-12-09T10:00:00-04:00",
+        "valor_original": {
+          "snellen": null,
+          "cualitativo": "CONTAR_DEDOS",
+          "descripcion": "A la distancia registrada",
+          "valor": null,
+          "esfera": null,
+          "cilindro": null,
+          "eje": null
+        },
+        "valor_numerico": null,
+        "unidad": "CUALITATIVO",
+        "formato": "CUALITATIVO",
+        "metodo": "CUALITATIVO",
+        "condicion_medicion": "SIN_CORRECCION",
+        "distancia_cm": "100.00",
+        "esfera": null,
+        "cilindro": null,
+        "eje": null,
+        "convencion_cilindro": null,
+        "observaciones_paciente": null
+      },
+      {
+        "id": 1,
+        "consulta_clinica_id": 1,
+        "tipo_medicion": "AGUDEZA_VISUAL",
+        "ojo": "OD",
+        "fecha_medicion": "2026-12-09T10:00:00-04:00",
+        "valor_original": {
+          "snellen": "20/40",
+          "cualitativo": null,
+          "descripcion": null,
+          "valor": null,
+          "esfera": null,
+          "cilindro": null,
+          "eje": null
+        },
+        "valor_numerico": "0.30103",
+        "unidad": "SNELLEN",
+        "formato": "SNELLEN",
+        "metodo": "CARTILLA_SNELLEN",
+        "condicion_medicion": "SIN_CORRECCION",
+        "distancia_cm": "600.00",
+        "esfera": null,
+        "cilindro": null,
+        "eje": null,
+        "convencion_cilindro": null,
+        "observaciones_paciente": "Observación compartida sintética"
+      }
+    ],
+    "total": 2,
+    "page": 1,
+    "page_size": 20
+  },
+  "paciente_evolucion_con_cualitativo": {
+    "tipo": "AGUDEZA_VISUAL",
+    "series": [
+      {
+        "ojo": "OD",
+        "tipo": "AGUDEZA_VISUAL",
+        "unidad_grafica": "logMAR",
+        "contexto": {
+          "metodo": "CARTILLA_SNELLEN",
+          "condicion": "SIN_CORRECCION",
+          "formato": "SNELLEN",
+          "distancia_cm": "600.00",
+          "convencion": null,
+          "escala_snellen": 20
+        },
+        "puntos": [
+          {
+            "medicion_id": 1,
+            "consulta_clinica_id": 1,
+            "fecha": "2026-12-09T10:00:00-04:00",
+            "valor_original": {
+              "snellen": "20/40",
+              "cualitativo": null,
+              "descripcion": null,
+              "valor": null,
+              "esfera": null,
+              "cilindro": null,
+              "eje": null
+            },
+            "valor_grafica": "0.30103"
+          },
+          {
+            "medicion_id": 5,
+            "consulta_clinica_id": 2,
+            "fecha": "2026-12-10T10:00:00-04:00",
+            "valor_original": {
+              "snellen": "20/20",
+              "cualitativo": null,
+              "descripcion": null,
+              "valor": null,
+              "esfera": null,
+              "cilindro": null,
+              "eje": null
+            },
+            "valor_grafica": "0.00000"
+          }
+        ],
+        "ultimo_id": 5,
+        "anterior_id": 1,
+        "ultimo": {
+          "medicion_id": 5,
+          "consulta_clinica_id": 2,
+          "fecha": "2026-12-10T10:00:00-04:00",
+          "valor_original": {
+            "snellen": "20/20",
+            "cualitativo": null,
+            "descripcion": null,
+            "valor": null,
+            "esfera": null,
+            "cilindro": null,
+            "eje": null
+          },
+          "valor_grafica": "0.00000"
+        },
+        "anterior": {
+          "medicion_id": 1,
+          "consulta_clinica_id": 1,
+          "fecha": "2026-12-09T10:00:00-04:00",
+          "valor_original": {
+            "snellen": "20/40",
+            "cualitativo": null,
+            "descripcion": null,
+            "valor": null,
+            "esfera": null,
+            "cilindro": null,
+            "eje": null
+          },
+          "valor_grafica": "0.30103"
+        }
+      }
+    ],
+    "registros_no_graficables": [
+      {
+        "medicion": {
+          "id": 2,
+          "consulta_clinica_id": 1,
+          "tipo_medicion": "AGUDEZA_VISUAL",
+          "ojo": "OI",
+          "fecha_medicion": "2026-12-09T10:00:00-04:00",
+          "valor_original": {
+            "snellen": null,
+            "cualitativo": "CONTAR_DEDOS",
+            "descripcion": "A la distancia registrada",
+            "valor": null,
+            "esfera": null,
+            "cilindro": null,
+            "eje": null
+          },
+          "valor_numerico": null,
+          "unidad": "CUALITATIVO",
+          "formato": "CUALITATIVO",
+          "metodo": "CUALITATIVO",
+          "condicion_medicion": "SIN_CORRECCION",
+          "distancia_cm": "100.00",
+          "esfera": null,
+          "cilindro": null,
+          "eje": null,
+          "convencion_cilindro": null,
+          "observaciones_paciente": null
+        },
+        "motivo": "CUALITATIVO"
+      }
+    ],
+    "truncado": false,
+    "limite": 500
+  },
+  "paciente_consulta_revocada": {
+    "items": [
+      {
+        "id": 2,
+        "consulta_clinica_id": 1,
+        "tipo_medicion": "AGUDEZA_VISUAL",
+        "ojo": "OI",
+        "fecha_medicion": "2026-12-09T10:00:00-04:00",
+        "valor_original": {
+          "snellen": null,
+          "cualitativo": "CONTAR_DEDOS",
+          "descripcion": "A la distancia registrada",
+          "valor": null,
+          "esfera": null,
+          "cilindro": null,
+          "eje": null
+        },
+        "valor_numerico": null,
+        "unidad": "CUALITATIVO",
+        "formato": "CUALITATIVO",
+        "metodo": "CUALITATIVO",
+        "condicion_medicion": "SIN_CORRECCION",
+        "distancia_cm": "100.00",
+        "esfera": null,
+        "cilindro": null,
+        "eje": null,
+        "convencion_cilindro": null,
+        "observaciones_paciente": null
+      }
+    ],
+    "total": 1,
+    "page": 1,
+    "page_size": 20
+  }
+}

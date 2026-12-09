@@ -128,6 +128,8 @@ void main() {
     expect(find.text('Control de glaucoma'), findsOneWidget);
     expect(find.text('Usa lentes desde 2018'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Control de glaucoma'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Control de glaucoma'));
     await tester.pumpAndSettle();
 
@@ -160,7 +162,9 @@ void main() {
     var cerro = false;
     await _pump(
       tester,
-      _servicio({'detail': 'Tu sesión expiró. Vuelve a iniciar sesión.'}, status: 401),
+      _servicio({
+        'detail': 'Tu sesión expiró. Vuelve a iniciar sesión.',
+      }, status: 401),
       alCerrarSesion: () async {
         cerro = true;
       },

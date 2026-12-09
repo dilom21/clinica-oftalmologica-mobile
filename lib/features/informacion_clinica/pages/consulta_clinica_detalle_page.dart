@@ -1,3 +1,5 @@
+import '../../mediciones_oftalmologicas/pages/mis_mediciones_page.dart';
+
 import 'package:flutter/material.dart';
 
 import '../models/informacion_clinica_models.dart';
@@ -31,6 +33,15 @@ class ConsultaClinicaDetallePage extends StatelessWidget {
         key: const Key('consulta-clinica-detalle'),
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
         children: [
+          ListTile(
+            title: const Text('Mediciones oftalmológicas'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => MisMedicionesPage(consultaId: consulta.id),
+              ),
+            ),
+          ),
           _Bloque(
             titulo: consulta.titulo,
             children: [
