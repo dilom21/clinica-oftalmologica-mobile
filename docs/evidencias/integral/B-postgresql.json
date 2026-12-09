@@ -1,0 +1,206 @@
+{
+  "escenario": "B",
+  "solicitudes": [
+    {
+      "id": 1,
+      "paciente_id": 101,
+      "estado": "ACTIVA",
+      "fecha_solicitud": "2026-12-09 00:03:32.191459-04:00"
+    },
+    {
+      "id": 2,
+      "paciente_id": 102,
+      "estado": "CUMPLIDA",
+      "fecha_solicitud": "2026-12-09 00:03:33.314127-04:00"
+    }
+  ],
+  "ofertas": [
+    {
+      "id": 1,
+      "lista_espera_id": 1,
+      "vacante_cita_id": 1,
+      "estado": "EXPIRADA",
+      "cita_generada_id": null,
+      "fecha_generacion": "2026-12-09 00:03:37.227814-04:00",
+      "fecha_expiracion": "2026-12-09 00:04:37.227814-04:00"
+    },
+    {
+      "id": 2,
+      "lista_espera_id": 2,
+      "vacante_cita_id": 1,
+      "estado": "ACEPTADA",
+      "cita_generada_id": 2,
+      "fecha_generacion": "2026-12-09 00:04:40.776010-04:00",
+      "fecha_expiracion": "2026-12-09 00:05:40.776010-04:00"
+    }
+  ],
+  "vacantes": [
+    {
+      "id": 1,
+      "cita_evento_id": 2,
+      "estado": "ASIGNADA"
+    }
+  ],
+  "citas": [
+    {
+      "id": 1,
+      "paciente_id": 103,
+      "estado": "CANCELADA",
+      "fecha": "2026-12-11",
+      "hora_inicio": "09:00:00",
+      "hora_fin": "09:30:00"
+    },
+    {
+      "id": 2,
+      "paciente_id": 102,
+      "estado": "PROGRAMADA",
+      "fecha": "2026-12-11",
+      "hora_inicio": "09:00:00",
+      "hora_fin": "09:30:00"
+    }
+  ],
+  "eventos": [
+    {
+      "id": 1,
+      "cita_id": 1,
+      "tipo": "CITA_CREADA",
+      "estado_anterior": null,
+      "estado_nuevo": "PROGRAMADA",
+      "clave_idempotencia": "CITA_CREADA:1:b813a25d7cbeba96745aeae9b8213618c7bd0bf3293b67195e32a5ea9edf941b"
+    },
+    {
+      "id": 2,
+      "cita_id": 1,
+      "tipo": "CITA_ESTADO_CAMBIADO",
+      "estado_anterior": "PROGRAMADA",
+      "estado_nuevo": "CANCELADA",
+      "clave_idempotencia": "CITA_ESTADO_CAMBIADO:1:8894692789be1e1aee2a74774fa94bf511a77e81ba12d593d22ef2d76d885f15"
+    },
+    {
+      "id": 3,
+      "cita_id": 2,
+      "tipo": "CITA_CREADA",
+      "estado_anterior": null,
+      "estado_nuevo": "PROGRAMADA",
+      "clave_idempotencia": "CITA_CREADA:2:f0999aea7f6ec42e362a72e9d8f8bc6c7016161f1221e3a6639ce4e399438e53"
+    }
+  ],
+  "notificaciones": [
+    {
+      "id": 3,
+      "usuario_id": 10,
+      "tipo": "ACTUALIZACION_OPERATIVA",
+      "evento_clave": "oferta:1:generada",
+      "datos": {
+        "pantalla": "oferta_cita",
+        "oferta_id": 1,
+        "seccion": "lista_espera",
+        "accion": "ver"
+      },
+      "cancelada_en": "2026-12-09 00:04:40.776010-04:00"
+    },
+    {
+      "id": 4,
+      "usuario_id": 20,
+      "tipo": "ACTUALIZACION_OPERATIVA",
+      "evento_clave": "oferta:2:generada",
+      "datos": {
+        "pantalla": "oferta_cita",
+        "oferta_id": 2,
+        "seccion": "lista_espera",
+        "accion": "ver"
+      },
+      "cancelada_en": "2026-12-09 00:04:45.020646-04:00"
+    }
+  ],
+  "entregas": [
+    {
+      "notificacion_id": 3,
+      "estado": "OMITIDO",
+      "codigo_ultimo_error": "OFERTA_FINALIZADA"
+    },
+    {
+      "notificacion_id": 4,
+      "estado": "OMITIDO",
+      "codigo_ultimo_error": "OFERTA_FINALIZADA"
+    }
+  ],
+  "bitacora": [
+    {
+      "accion": "CREAR_CITA",
+      "entidad_afectada": "cita",
+      "id_registro_afectado": 1,
+      "usuario_id": 1
+    },
+    {
+      "accion": "CREAR_SOLICITUD_ESPERA",
+      "entidad_afectada": "lista_espera",
+      "id_registro_afectado": 1,
+      "usuario_id": 10
+    },
+    {
+      "accion": "CREAR_SOLICITUD_ESPERA",
+      "entidad_afectada": "lista_espera",
+      "id_registro_afectado": 2,
+      "usuario_id": 20
+    },
+    {
+      "accion": "CAMBIAR_ESTADO_CITA",
+      "entidad_afectada": "cita",
+      "id_registro_afectado": 1,
+      "usuario_id": 30
+    },
+    {
+      "accion": "CREAR_VACANTE_CITA",
+      "entidad_afectada": "vacante_cita",
+      "id_registro_afectado": 1,
+      "usuario_id": null
+    },
+    {
+      "accion": "GENERAR_OFERTA_CITA",
+      "entidad_afectada": "oferta_cita",
+      "id_registro_afectado": 1,
+      "usuario_id": null
+    },
+    {
+      "accion": "OFERTA_EXPIRADA",
+      "entidad_afectada": "oferta_cita",
+      "id_registro_afectado": 1,
+      "usuario_id": null
+    },
+    {
+      "accion": "GENERAR_OFERTA_CITA",
+      "entidad_afectada": "oferta_cita",
+      "id_registro_afectado": 2,
+      "usuario_id": null
+    },
+    {
+      "accion": "CREAR_CITA",
+      "entidad_afectada": "cita",
+      "id_registro_afectado": 2,
+      "usuario_id": 20
+    },
+    {
+      "accion": "OFERTA_ACEPTADA",
+      "entidad_afectada": "oferta_cita",
+      "id_registro_afectado": 2,
+      "usuario_id": null
+    },
+    {
+      "accion": "VACANTE_ASIGNADA",
+      "entidad_afectada": "vacante_cita",
+      "id_registro_afectado": 1,
+      "usuario_id": null
+    },
+    {
+      "accion": "ACEPTAR_OFERTA_CITA",
+      "entidad_afectada": "oferta_cita",
+      "id_registro_afectado": 2,
+      "usuario_id": 20
+    }
+  ],
+  "duplicados_intentos": 0,
+  "duplicados_reservas": 0,
+  "duplicados_eventos": 0,
+  "duplicados_notificaciones": 0
+}

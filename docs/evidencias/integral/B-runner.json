@@ -1,0 +1,7 @@
+{
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "INFO:app.modules.gestion_agenda_citas.lista_espera_runner:Ciclo lista de espera: {'vacantes_revisadas': 1, 'medicos_revisados': 1}\n",
+  "firebase_configurado": false,
+  "oferta_minutos": 1
+}

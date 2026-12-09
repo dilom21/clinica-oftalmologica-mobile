@@ -1,0 +1,116 @@
+{
+  "fecha": "2026-12-09T00:14:10.550141-04:00",
+  "infraestructura": "PostgreSQL 127.0.0.1:55439/si2_sprint5_test; FastAPI 8000; Angular 4200; Flutter WidgetTester",
+  "identidad": "JWT firmado sintético; resolución SaaS y almacenamiento seguro adaptados solo para pruebas",
+  "escenarios": [
+    {
+      "escenario": "A",
+      "resultado": "aprobado",
+      "solicitudes": [
+        "ACTIVA",
+        "CUMPLIDA"
+      ],
+      "ofertas": [
+        "RECHAZADA",
+        "ACEPTADA"
+      ],
+      "vacante": "ASIGNADA",
+      "citas_vigentes": 1,
+      "eventos": 3,
+      "notificaciones_oferta": 2,
+      "bitacora": 13,
+      "duplicados": 0
+    },
+    {
+      "escenario": "B",
+      "resultado": "aprobado",
+      "solicitudes": [
+        "ACTIVA",
+        "CUMPLIDA"
+      ],
+      "ofertas": [
+        "EXPIRADA",
+        "ACEPTADA"
+      ],
+      "vacante": "ASIGNADA",
+      "citas_vigentes": 1,
+      "eventos": 3,
+      "notificaciones_oferta": 2,
+      "bitacora": 12,
+      "duplicados": 0
+    },
+    {
+      "escenario": "C",
+      "resultado": "aprobado",
+      "solicitudes": [
+        "ACTIVA"
+      ],
+      "ofertas": [
+        "RECHAZADA"
+      ],
+      "vacante": "LIBERADA",
+      "citas_vigentes": 1,
+      "eventos": 3,
+      "notificaciones_oferta": 1,
+      "bitacora": 9,
+      "duplicados": 0
+    },
+    {
+      "escenario": "D-paciente",
+      "resultado": "aprobado",
+      "solicitudes": [
+        "CANCELADA",
+        "CUMPLIDA"
+      ],
+      "ofertas": [
+        "CANCELADA",
+        "ACEPTADA"
+      ],
+      "vacante": "ASIGNADA",
+      "citas_vigentes": 1,
+      "eventos": 3,
+      "notificaciones_oferta": 2,
+      "bitacora": 13,
+      "duplicados": 0
+    },
+    {
+      "escenario": "D-admin",
+      "resultado": "aprobado",
+      "solicitudes": [
+        "CANCELADA",
+        "CUMPLIDA"
+      ],
+      "ofertas": [
+        "CANCELADA",
+        "ACEPTADA"
+      ],
+      "vacante": "ASIGNADA",
+      "citas_vigentes": 1,
+      "eventos": 3,
+      "notificaciones_oferta": 2,
+      "bitacora": 13,
+      "duplicados": 0
+    }
+  ],
+  "pruebas_finales": {
+    "backend_reglas_http": 36,
+    "postgresql_real": 12,
+    "flutter_sesion_notificaciones": 34,
+    "recorridos_integrales": 5,
+    "seguridad_http_real": 10,
+    "fallidas_finales": 0,
+    "omitidas_en_comprobaciones_ejecutadas": 0
+  },
+  "analyze": "No issues found",
+  "schema_version": "v10-sprint5-lista-espera",
+  "checksums_verificados": 10,
+  "vigencia_aislada_minutos": 1,
+  "vigencia_predeterminada_produccion_minutos": 15,
+  "runner": "CLI real --empresa SPRINT5-LOCAL-1 --once, dos procesos; sin Firebase; sin cambiar estados ni reloj",
+  "fcm_fisico": "pendiente: no hay dispositivo Android/iOS ni emulador",
+  "correcciones_funcionales": [],
+  "ajustes_de_prueba": [
+    "CU39 oculta notificaciones canceladas al refrescar; la selección obsoleta se comprobó desde una bandeja cargada antes de cancelar.",
+    "Se retiró mobile_tenant_b sintético antes de la suite PostgreSQL: postflights históricos esperan tablas public por base tenant. SQL histórico sin modificar."
+  ]
+}

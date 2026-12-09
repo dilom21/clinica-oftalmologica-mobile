@@ -1,0 +1,52 @@
+[
+  {
+    "comprobacion": "oferta_ajena",
+    "http": 404,
+    "resultado": "aprobado"
+  },
+  {
+    "comprobacion": "otra_oferta_ajena",
+    "http": 404,
+    "resultado": "aprobado"
+  },
+  {
+    "comprobacion": "cancelacion_ajena",
+    "http": 404,
+    "resultado": "aprobado"
+  },
+  {
+    "comprobacion": "lectura_sin_escritura",
+    "http": 403,
+    "resultado": "aprobado"
+  },
+  {
+    "comprobacion": "administrador_no_acepta",
+    "http": 403,
+    "resultado": "aprobado"
+  },
+  {
+    "comprobacion": "paciente_no_administra",
+    "http": 403,
+    "resultado": "aprobado"
+  },
+  {
+    "comprobacion": "otra_clinica",
+    "http": 404,
+    "resultado": "aprobado"
+  },
+  {
+    "comprobacion": "jwt_invalido",
+    "http": 401,
+    "resultado": "aprobado"
+  },
+  {
+    "comprobacion": "otra_clinica_vacia",
+    "http": 200,
+    "resultado": "aprobado"
+  },
+  {
+    "comprobacion": "aceptacion_idempotente_sin_duplicados",
+    "http": 200,
+    "resultado": "aprobado"
+  }
+]

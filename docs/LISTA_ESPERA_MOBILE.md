@@ -301,3 +301,8 @@ pulls, despliegues ni cambios remotos. Stashes y respaldos permanecen intactos.
 
 La funcionalidad está preparada para esas pruebas integrales. No se inició la
 segunda funcionalidad del Sprint 5.
+
+Validación posterior (fase 5, 09/12/2026): rechazo, expiración con runner,
+liberación y cancelaciones quedaron probados con clientes y PostgreSQL reales.
+Consultar [el cierre integral](LISTA_ESPERA_VALIDACION_INTEGRAL.md) para resultados,
+evidencias, demostración y pendientes físicos/de despliegue actualizados.
