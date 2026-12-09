@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import '../../citas/pages/cita_detalle_page.dart';
 import '../models/notificacion_models.dart';
 import '../services/notificaciones_service.dart';
+import '../../../core/storage/token_storage.dart';
+import '../../lista_espera/controllers/lista_espera_controller.dart';
+import '../../lista_espera/pages/oferta_cita_detalle_page.dart';
 
 class NotificacionesPage extends StatefulWidget {
   const NotificacionesPage({super.key, this.service, this.onSesionInvalida});
@@ -20,6 +23,7 @@ class NotificacionesPageState extends State<NotificacionesPage> {
   PreferenciasNotificacion? _preferencias;
   bool _cargando = true;
   String? _error;
+  String? _propietario;
 
   @override
   void initState() {
@@ -35,12 +39,15 @@ class NotificacionesPageState extends State<NotificacionesPage> {
       });
     }
     try {
+      final propietario = await TokenStorage().getToken();
       final resultados = await Future.wait<Object>([
         _service.listar(),
         _service.obtenerPreferencias(),
       ]);
       if (!mounted) return;
+      if (propietario != await TokenStorage().getToken() || !mounted) return;
       setState(() {
+        _propietario = propietario;
         _items = (resultados[0] as BandejaNotificaciones).items;
         _preferencias = resultados[1] as PreferenciasNotificacion;
         _cargando = false;
@@ -61,12 +68,35 @@ class NotificacionesPageState extends State<NotificacionesPage> {
 
   Future<void> _abrir(NotificacionPaciente item) async {
     try {
+      if (_propietario == null ||
+          _propietario != await TokenStorage().getToken()) {
+        if (mounted) setState(() => _items = []);
+        return;
+      }
       if (!item.leida) {
         await _service.marcarLeida(item.id);
       }
       final citaId = item.citaIdNavegable;
+      if (_propietario != await TokenStorage().getToken()) return;
       if (!mounted) return;
-      if (citaId != null) {
+      if (item.ofertaId != null) {
+        final controller = ListaEsperaController(
+          onSesionInvalida: widget.onSesionInvalida,
+        );
+        try {
+          if (!await controller.verificarSesion() || !mounted) return;
+          await Navigator.of(context).push<void>(
+            MaterialPageRoute(
+              builder: (_) => OfertaCitaDetallePage(
+                ofertaId: item.ofertaId!,
+                controller: controller,
+              ),
+            ),
+          );
+        } finally {
+          controller.dispose();
+        }
+      } else if (citaId != null) {
         await Navigator.of(context).push<void>(
           MaterialPageRoute(
             builder: (_) => CitaDetallePage(
@@ -191,7 +221,8 @@ class NotificacionesPageState extends State<NotificacionesPage> {
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                       ),
-                      trailing: item.citaIdNavegable == null
+                      trailing:
+                          item.citaIdNavegable == null && item.ofertaId == null
                           ? null
                           : const Icon(Icons.chevron_right),
                       onTap: () => _abrir(item),

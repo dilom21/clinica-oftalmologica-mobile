@@ -160,35 +160,38 @@ void main() {
     await _consultar(tester);
 
     expect(find.text('Sin horario configurado'), findsOneWidget);
+    expect(find.text('Ingresar a lista de espera'), findsNothing);
     expect(find.text('Horario base'), findsNothing);
     expect(find.text('Intervalos disponibles'), findsNothing);
   });
 
-  testWidgets('lista vacía de intervalos muestra "Sin horarios disponibles"', (
-    WidgetTester tester,
-  ) async {
-    final service = _servicio((request) async {
-      if (request.url.path == '/agenda-citas/oftalmologos') {
-        return _json([_oftalmologoJson()], 200);
-      }
-      return _json(
-        _disponibilidadJson(
-          tieneHorario: true,
-          horariosBase: [
-            {'hora_inicio': '08:00:00', 'hora_fin': '17:00:00'},
-          ],
-          intervalos: const [],
-        ),
-        200,
-      );
-    });
+  testWidgets(
+    'lista vacía de intervalos muestra "No hay horarios disponibles"',
+    (WidgetTester tester) async {
+      final service = _servicio((request) async {
+        if (request.url.path == '/agenda-citas/oftalmologos') {
+          return _json([_oftalmologoJson()], 200);
+        }
+        return _json(
+          _disponibilidadJson(
+            tieneHorario: true,
+            horariosBase: [
+              {'hora_inicio': '08:00:00', 'hora_fin': '17:00:00'},
+            ],
+            intervalos: const [],
+          ),
+          200,
+        );
+      });
 
-    await _pumpPage(tester, service);
-    await _consultar(tester);
+      await _pumpPage(tester, service);
+      await _consultar(tester);
 
-    expect(find.text('Sin horarios disponibles'), findsOneWidget);
-    expect(find.text('Intervalos disponibles'), findsNothing);
-  });
+      expect(find.text('No hay horarios disponibles'), findsOneWidget);
+      expect(find.text('Ingresar a lista de espera'), findsOneWidget);
+      expect(find.text('Intervalos disponibles'), findsNothing);
+    },
+  );
 
   testWidgets('lista de oftalmólogos vacía muestra mensaje claro', (
     WidgetTester tester,
@@ -238,6 +241,7 @@ void main() {
         find.text('No se pudo consultar la disponibilidad'),
         findsOneWidget,
       );
+      expect(find.text('Ingresar a lista de espera'), findsNothing);
       expect(find.text('Error interno del servidor'), findsOneWidget);
       expect(find.text('Reintentar'), findsOneWidget);
 

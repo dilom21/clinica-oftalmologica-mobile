@@ -7,6 +7,9 @@ import '../models/cita_models.dart';
 import '../models/preseleccion_cita.dart';
 import '../services/agenda_service.dart';
 import '../widgets/citas_ui.dart';
+import '../../lista_espera/controllers/lista_espera_controller.dart';
+import '../../lista_espera/pages/registro_lista_espera_page.dart';
+import '../../lista_espera/services/lista_espera_service.dart';
 
 /// Flujo completo de agendamiento de una cita real.
 ///
@@ -33,6 +36,8 @@ class AgendarCitaView extends StatefulWidget {
     this.preseleccion,
     this.validarContexto,
     this.revalidarAlConfirmar = false,
+    this.listaEsperaService,
+    this.onCitasCambiadas,
   });
 
   /// Servicio de agenda; inyectable en pruebas.
@@ -61,6 +66,8 @@ class AgendarCitaView extends StatefulWidget {
   /// Guardas opcionales de CU41: nunca convierten la propuesta en una reserva.
   final Future<bool> Function()? validarContexto;
   final bool revalidarAlConfirmar;
+  final ListaEsperaService? listaEsperaService;
+  final VoidCallback? onCitasCambiadas;
 
   @override
   State<AgendarCitaView> createState() => AgendarCitaViewState();
@@ -1048,12 +1055,15 @@ class AgendarCitaViewState extends State<AgendarCitaView> {
           const SizedBox(height: 14),
         ],
         if (_ranuras.isEmpty)
-          const MensajeEstado(
+          MensajeEstado(
             icono: Icons.schedule,
-            titulo: 'Sin horarios disponibles',
-            mensaje:
-                'No quedan turnos libres para esta fecha. Prueba con otra '
-                'fecha u otro oftalmólogo.',
+            titulo: 'No hay horarios disponibles',
+            mensaje: 'Puedes ingresar a nuestra lista de espera y te notificaremos cuando se libere una cita compatible con tus preferencias',
+            accion: FilledButton.icon(
+              onPressed: _creando ? null : _abrirEspera,
+              icon: const Icon(Icons.playlist_add),
+              label: const Text('Ingresar a lista de espera'),
+            ),
           )
         else ...<Widget>[
           const Text(
@@ -1081,6 +1091,36 @@ class AgendarCitaViewState extends State<AgendarCitaView> {
         ],
       ],
     );
+  }
+
+  Future<void> _abrirEspera() async {
+    final medico = _oftalmologo;
+    if (medico == null ||
+        _consultando ||
+        _errorDisponibilidad != null ||
+        _disponibilidad?.tieneHorario != true) {
+      return;
+    }
+    final controller = ListaEsperaController(
+      service: widget.listaEsperaService,
+      agenda: _agenda,
+      onSesionInvalida: widget.onSesionInvalida,
+      onCitasCambiadas: widget.onCitasCambiadas,
+    );
+    try {
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (_) => RegistroListaEsperaPage(
+            controller: controller,
+            oftalmologo: medico,
+            fecha: _fecha,
+          ),
+        ),
+      );
+      if (mounted) await _consultarDisponibilidad();
+    } finally {
+      controller.dispose();
+    }
   }
 
   Widget _chipRanura(RanuraDisponible ranura) {

@@ -1,3 +1,5 @@
+import 'destino_oferta.dart';
+
 class DispositivoPush {
   const DispositivoPush({
     required this.id,
@@ -58,6 +60,9 @@ class NotificacionPaciente {
     if (valor is String) return int.tryParse(valor)?.takeIfPositive;
     return null;
   }
+
+  int? get ofertaId =>
+      tipo == 'ACTUALIZACION_OPERATIVA' ? ofertaIdNavegable(datos) : null;
 }
 
 extension on int? {

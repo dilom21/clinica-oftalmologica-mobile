@@ -10,6 +10,9 @@ import 'features/citas/pages/cita_detalle_page.dart';
 import 'features/notificaciones/services/push_runtime.dart';
 import 'features/notificaciones/services/push_transport.dart';
 import 'features/notificaciones/services/local_push_notifications.dart';
+import 'features/notificaciones/models/destino_oferta.dart';
+import 'features/lista_espera/controllers/lista_espera_controller.dart';
+import 'features/lista_espera/pages/oferta_cita_detalle_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -42,6 +45,8 @@ class _MyAppState extends State<MyApp> {
   final _messengerKey = GlobalKey<ScaffoldMessengerState>();
 
   StreamSubscription<int>? _openSubscription;
+  StreamSubscription<DestinoOferta>? _ofertaSubscription;
+  DestinoOferta? _pendingOferta;
   StreamSubscription<PushMessage>? _foregroundSubscription;
 
   // Evita abrir una cita antes de terminar la restauración de sesión.
@@ -54,11 +59,23 @@ class _MyAppState extends State<MyApp> {
   void initState() {
     super.initState();
 
+    LocalPushNotifications.onSelected = (message, huella) {
+      if (message.ofertaId != null && huella != null) {
+        _openOferta(DestinoOferta(message.ofertaId!, huella));
+      } else if (message.citaId != null) {
+        _openCita(message.citaId!);
+      }
+    };
+
     LocalPushNotifications.initialize().catchError((Object error) {
       debugPrint('Error inicializando notificaciones locales: $error');
     });
 
     _openSubscription = PushRuntime.coordinator.openedCitaIds.listen(_openCita);
+    _ofertaSubscription = PushRuntime.coordinator.openedOfertas.listen(
+      _openOferta,
+    );
+    _pendingOferta = PushRuntime.coordinator.takePendingOferta();
 
     _foregroundSubscription = PushRuntime.coordinator.foregroundMessages.listen(
       _showForegroundMessage,
@@ -71,6 +88,8 @@ class _MyAppState extends State<MyApp> {
   @override
   void dispose() {
     _openSubscription?.cancel();
+    _ofertaSubscription?.cancel();
+    LocalPushNotifications.onSelected = null;
     _foregroundSubscription?.cancel();
     super.dispose();
   }
@@ -84,11 +103,19 @@ class _MyAppState extends State<MyApp> {
 
     if (!autenticada) {
       _pendingCitaId = null;
+      _pendingOferta = null;
       return;
     }
 
     final pending = _pendingCitaId;
     _pendingCitaId = null;
+    final oferta = _pendingOferta;
+    _pendingOferta = null;
+    if (oferta != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _openOferta(oferta);
+      });
+    }
 
     if (pending != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -115,8 +142,53 @@ class _MyAppState extends State<MyApp> {
     );
   }
 
-  void _showForegroundMessage(PushMessage message) {
-    LocalPushNotifications.show(message).catchError((Object error) {
+  Future<void> _openOferta(DestinoOferta destino) async {
+    if (!_sessionResolved) {
+      _pendingOferta = destino;
+      return;
+    }
+    if (!await PushRuntime.coordinator.destinoVigente(destino) || !mounted) {
+      return;
+    }
+    final navigator = _navigatorKey.currentState;
+    if (navigator == null) return;
+    final controller = ListaEsperaController(
+      sesionEsperada: destino.huellaSesion,
+      onSesionInvalida: () async {
+        await TokenStorage().deleteSession();
+        if (!mounted) return;
+        _pendingOferta = null;
+        _navigatorKey.currentState?.pushAndRemoveUntil<void>(
+          MaterialPageRoute(
+            builder: (_) => AuthGate(onSessionResolved: _onSessionResolved),
+          ),
+          (_) => false,
+        );
+      },
+    );
+    try {
+      // GET protegido comprueba identidad, tenant, pertenencia y estado reales.
+      await navigator.push<void>(
+        MaterialPageRoute(
+          builder: (_) => OfertaCitaDetallePage(
+            ofertaId: destino.id,
+            controller: controller,
+          ),
+        ),
+      );
+    } finally {
+      controller.dispose();
+    }
+  }
+
+  void _showForegroundMessage(PushMessage message) async {
+    final huella = message.ofertaId == null
+        ? null
+        : await PushRuntime.coordinator.huellaSesion();
+    if (!mounted) return;
+    LocalPushNotifications.show(message, huellaSesion: huella).catchError((
+      Object error,
+    ) {
       debugPrint('Error mostrando notificación local: $error');
     });
 
@@ -127,7 +199,13 @@ class _MyAppState extends State<MyApp> {
       ..showSnackBar(
         SnackBar(
           content: const Text('Tienes una nueva notificación.'),
-          action: citaId == null
+          action: message.ofertaId != null && huella != null
+              ? SnackBarAction(
+                  label: 'Ver oferta',
+                  onPressed: () =>
+                      _openOferta(DestinoOferta(message.ofertaId!, huella)),
+                )
+              : citaId == null
               ? null
               : SnackBarAction(
                   label: 'Ver cita',

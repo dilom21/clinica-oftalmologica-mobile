@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import '../models/destino_oferta.dart';
+
 enum PushPermissionStatus { authorized, provisional, denied }
 
 class PushMessage {
@@ -14,6 +16,8 @@ class PushMessage {
   final String? messageId;
   final String? title;
   final String? body;
+
+  int? get ofertaId => ofertaIdNavegable(data);
 
   int? get citaId {
     final value = data['cita_id'];

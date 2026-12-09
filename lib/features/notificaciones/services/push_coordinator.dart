@@ -8,6 +8,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../../../core/storage/token_storage.dart';
 import 'notificaciones_service.dart';
 import 'push_transport.dart';
+import '../models/destino_oferta.dart';
 
 class SecurePushRegistrationStore implements PushRegistrationStore {
   SecurePushRegistrationStore({FlutterSecureStorage? storage})
@@ -92,6 +93,8 @@ class PushCoordinator {
   final String _platform;
   final _foregroundController = StreamController<PushMessage>.broadcast();
   final _openController = StreamController<int>.broadcast();
+  final _ofertaController = StreamController<DestinoOferta>.broadcast();
+  DestinoOferta? _pendingOferta;
   final Set<String> _seenMessages = <String>{};
   StreamSubscription<String>? _tokenSubscription;
   StreamSubscription<PushMessage>? _foregroundSubscription;
@@ -103,6 +106,16 @@ class PushCoordinator {
   Stream<PushMessage> get foregroundMessages => _foregroundController.stream;
   Stream<int> get openedCitaIds => _openController.stream;
   bool get initialized => _initialized;
+  Stream<DestinoOferta> get openedOfertas => _ofertaController.stream;
+  DestinoOferta? takePendingOferta() {
+    final value = _pendingOferta;
+    _pendingOferta = null;
+    return value;
+  }
+
+  Future<String?> huellaSesion() => _ownerDigest();
+  Future<bool> destinoVigente(DestinoOferta destino) async =>
+      destino.id > 0 && destino.huellaSesion == await _ownerDigest();
 
   int? takePendingCitaId() {
     final value = _pendingCitaId;
@@ -154,6 +167,7 @@ class PushCoordinator {
   Future<void> beforeSessionReplacement() => revokeBeforeLogout();
 
   Future<void> revokeBeforeLogout() async {
+    _pendingOferta = null;
     final registration = await _store.read();
     if (registration == null) return;
     try {
@@ -211,12 +225,31 @@ class PushCoordinator {
 
   void _openSafely(PushMessage message) {
     if (_isDuplicate(message)) return;
+    if (message.ofertaId != null) {
+      _openOferta(message.ofertaId!);
+      return;
+    }
     final citaId = message.citaId;
     if (citaId == null) return;
     if (_openController.hasListener) {
       _openController.add(citaId);
     } else {
       _pendingCitaId = citaId;
+    }
+  }
+
+  Future<void> _openOferta(int id) async {
+    try {
+      final owner = await _ownerDigest();
+      if (owner == null) return;
+      final destino = DestinoOferta(id, owner);
+      if (_ofertaController.hasListener) {
+        _ofertaController.add(destino);
+      } else {
+        _pendingOferta = destino;
+      }
+    } on Exception {
+      /* La oferta sigue disponible desde Mis ofertas. */
     }
   }
 }

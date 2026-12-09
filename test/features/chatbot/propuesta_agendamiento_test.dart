@@ -17,7 +17,12 @@ const _profesional = OftalmologoAgenda(
   nombres: 'Salet',
   apellidos: 'Ejemplo',
 );
-final _fecha = DateTime(2026, 11, 27);
+// Mantener una propuesta futura para el reloj real del formulario CU10.
+final _fecha = DateTime(
+  DateTime.now().year,
+  DateTime.now().month,
+  DateTime.now().day + 4,
+);
 
 DisponibilidadRespuesta _disponibilidad({bool libre = true}) =>
     DisponibilidadRespuesta(
@@ -83,7 +88,7 @@ void main() {
     ctrl = ChatbotController(
       api: api,
       leerToken: () async => 'jwt',
-      ahora: () => DateTime(2026, 11, 23, 16),
+      ahora: DateTime.now,
     );
     agenda = _Agenda();
     paciente = PacienteFalso(id: 42);

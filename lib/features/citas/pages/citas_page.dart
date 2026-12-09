@@ -9,6 +9,8 @@ import '../services/agenda_service.dart';
 import '../widgets/citas_ui.dart';
 import 'agendar_cita_view.dart';
 import 'mis_citas_view.dart';
+import '../../lista_espera/controllers/lista_espera_controller.dart';
+import '../../lista_espera/pages/mis_solicitudes_page.dart';
 
 /// Vistas internas de la pestaña Citas.
 enum VistaCitas { agendar, misCitas }
@@ -142,6 +144,26 @@ class CitasPageState extends State<CitasPage> {
     widget.onCitasCambiadas?.call();
   }
 
+  Future<void> _abrirListaEspera() async {
+    final controller = ListaEsperaController(
+      agenda: _agenda,
+      onSesionInvalida: _sesionInvalida,
+      onCitasCambiadas: () {
+        _misCitasKey.currentState?.cargar(silencioso: true);
+        widget.onCitasCambiadas?.call();
+      },
+    );
+    try {
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (_) => MisSolicitudesPage(controller: controller),
+        ),
+      );
+    } finally {
+      controller.dispose();
+    }
+  }
+
   /// 401 = sesión inválida: se limpia el JWT y se vuelve al login.
   Future<void> _sesionInvalida() async {
     final Future<void> Function()? callback = widget.onSesionInvalida;
@@ -203,6 +225,10 @@ class CitasPageState extends State<CitasPage> {
       clinica: widget.clinica,
       onSesionInvalida: _sesionInvalida,
       onCitaCreada: _alCrearCita,
+      onCitasCambiadas: () {
+        _misCitasKey.currentState?.cargar(silencioso: true);
+        widget.onCitasCambiadas?.call();
+      },
       onVerMisCitas: () => abrirMisCitas(),
     );
   }
@@ -289,6 +315,15 @@ class CitasPageState extends State<CitasPage> {
           ),
           const SizedBox(height: 14),
           _selectorVistas(),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton.icon(
+              key: const Key('citas-lista-espera'),
+              onPressed: _abrirListaEspera,
+              icon: const Icon(Icons.playlist_add_check),
+              label: const Text('Lista de espera'),
+            ),
+          ),
         ],
       ),
     );

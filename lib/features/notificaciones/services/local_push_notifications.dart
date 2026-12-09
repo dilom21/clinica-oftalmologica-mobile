@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
@@ -10,6 +12,29 @@ class LocalPushNotifications {
       FlutterLocalNotificationsPlugin();
 
   static Future<void>? _initialization;
+  static void Function(PushMessage message, String? huella)? onSelected;
+
+  static void _selected(String? payload) {
+    if (payload == null) return;
+    final cita = int.tryParse(payload);
+    if (cita != null && cita > 0) {
+      onSelected?.call(PushMessage(data: {'cita_id': cita}), null);
+      return;
+    }
+    try {
+      final data = jsonDecode(payload);
+      if (data is! Map<String, dynamic>) return;
+      final huella = data.remove('sesion');
+      final message = PushMessage(data: data);
+      if (message.ofertaId != null &&
+          huella is String &&
+          RegExp(r'^[a-f0-9]{64}$').hasMatch(huella)) {
+        onSelected?.call(message, huella);
+      }
+    } on FormatException {
+      /* Payload local inválido: no se navega. */
+    }
+  }
 
   static Future<void> initialize() {
     return _initialization ??= _initialize();
@@ -30,7 +55,15 @@ class LocalPushNotifications {
       ),
     );
 
-    await _plugin.initialize(settings: settings);
+    await _plugin.initialize(
+      settings: settings,
+      onDidReceiveNotificationResponse: (response) =>
+          _selected(response.payload),
+    );
+    final launch = await _plugin.getNotificationAppLaunchDetails();
+    if (launch?.didNotificationLaunchApp ?? false) {
+      _selected(launch?.notificationResponse?.payload);
+    }
 
     if (defaultTargetPlatform == TargetPlatform.android) {
       const channel = AndroidNotificationChannel(
@@ -51,7 +84,7 @@ class LocalPushNotifications {
     }
   }
 
-  static Future<void> show(PushMessage message) async {
+  static Future<void> show(PushMessage message, {String? huellaSesion}) async {
     if (defaultTargetPlatform != TargetPlatform.android &&
         defaultTargetPlatform != TargetPlatform.iOS) {
       return;
@@ -88,7 +121,15 @@ class LocalPushNotifications {
           presentSound: true,
         ),
       ),
-      payload: message.citaId?.toString(),
+      payload: message.ofertaId != null && huellaSesion != null
+          ? jsonEncode({
+              'pantalla': 'oferta_cita',
+              'seccion': 'lista_espera',
+              'accion': 'ver',
+              'oferta_id': message.ofertaId,
+              'sesion': huellaSesion,
+            })
+          : message.citaId?.toString(),
     );
   }
 

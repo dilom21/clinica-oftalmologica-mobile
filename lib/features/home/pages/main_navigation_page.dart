@@ -15,6 +15,7 @@ import '../../pagos/services/stripe_payment_service.dart';
 import '../../perfil_paciente/pages/perfil_page.dart';
 import '../../notificaciones/pages/notificaciones_page.dart';
 import '../../notificaciones/services/push_runtime.dart';
+import '../../lista_espera/controllers/lista_espera_controller.dart';
 
 /// Contenedor principal del área autenticada (pacientes).
 ///
@@ -93,12 +94,14 @@ class _MainNavigationPageState extends State<MainNavigationPage>
     // Al volver del segundo plano se refresca la pestaña visible: una cita o un
     // pago registrados en recepción deben verse sin reiniciar la app.
     WidgetsBinding.instance.addObserver(this);
+    ListaEsperaController.revisionCitas.addListener(_cambioListaEspera);
     PushRuntime.coordinator.activateAuthenticatedPatient();
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    ListaEsperaController.revisionCitas.removeListener(_cambioListaEspera);
     _chatbot.dispose();
     if (widget.sesionClinica == null) {
       _sesionClinica.dispose();
@@ -189,6 +192,12 @@ class _MainNavigationPageState extends State<MainNavigationPage>
     // no debe sobrevivir al cambio real de la agenda del paciente.
     _chatbot.invalidarTarjetas();
     _inicioKey.currentState?.alMostrarPestana();
+  }
+
+  void _cambioListaEspera() {
+    if (!mounted) return;
+    _citasKey.currentState?.alMostrarPestana();
+    _alCambiarCitas();
   }
 
   /// 401 en Citas: se borra el JWT, se olvida la clínica y se vuelve al login.
