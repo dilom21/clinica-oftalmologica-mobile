@@ -1,0 +1,62 @@
+[
+  {
+    "comprobacion": "administrador",
+    "http": 403,
+    "resultado": "aprobado"
+  },
+  {
+    "comprobacion": "recepcion",
+    "http": 403,
+    "resultado": "aprobado"
+  },
+  {
+    "comprobacion": "medico_con_ambito",
+    "http": 200,
+    "resultado": "aprobado"
+  },
+  {
+    "comprobacion": "medico_sin_ambito",
+    "http": 404,
+    "resultado": "aprobado"
+  },
+  {
+    "comprobacion": "correccion_ajena",
+    "http": 404,
+    "resultado": "aprobado"
+  },
+  {
+    "comprobacion": "jwt_invalido",
+    "http": 401,
+    "resultado": "aprobado"
+  },
+  {
+    "comprobacion": "otro_paciente",
+    "http": 200,
+    "resultado": "aprobado"
+  },
+  {
+    "comprobacion": "otra_clinica",
+    "http": 200,
+    "resultado": "aprobado"
+  },
+  {
+    "comprobacion": "consulta_ajena_paciente",
+    "http": 404,
+    "resultado": "aprobado"
+  },
+  {
+    "comprobacion": "consulta_vigente_paciente",
+    "http": 200,
+    "resultado": "aprobado"
+  },
+  {
+    "comprobacion": "lectura_sin_escritura",
+    "http": 200,
+    "resultado": "aprobado"
+  },
+  {
+    "comprobacion": "publicacion_denegada_lectura",
+    "http": 403,
+    "resultado": "aprobado"
+  }
+]

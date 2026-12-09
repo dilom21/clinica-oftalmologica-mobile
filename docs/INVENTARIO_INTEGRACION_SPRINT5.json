@@ -1,0 +1,1067 @@
+{
+  "api": {
+    "base_main_sprint4": "50f84118535c0003c8d0f3abd1f423c18322ac33",
+    "head_antes_commit_cierre": "4e7e62098910a1d9bb1f5becf961fa315c75d2cb",
+    "rama": "dev-jerez",
+    "commits_desde_main": [
+      {
+        "hash": "261dd06985e0f77e273e52ea836c6452bf771d05",
+        "autor": "jerezsuarezmiguelangel011-max",
+        "titulo": "feat(sprint5): implementar backend de lista de espera automatica"
+      },
+      {
+        "hash": "bbe2b7eda5936a26b359120e7903e71c3684d267",
+        "autor": "jerezsuarezmiguelangel011-max",
+        "titulo": "feat(sprint5): implementar backend de mediciones oftalmologicas"
+      },
+      {
+        "hash": "4e7e62098910a1d9bb1f5becf961fa315c75d2cb",
+        "autor": "jerezsuarezmiguelangel011-max",
+        "titulo": "fix(sprint5): exponer contexto profesional de consultas para mediciones"
+      }
+    ],
+    "archivos_desde_main": [
+      {
+        "estado": "M",
+        "archivo": ".env.example"
+      },
+      {
+        "estado": "M",
+        "archivo": ".env.fcm-worker.example"
+      },
+      {
+        "estado": "M",
+        "archivo": "app/core/config.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "app/main.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "app/modules/administracion_saas/tenant_migrator.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "app/modules/gestion_agenda_citas/api/lista_espera.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "app/modules/gestion_agenda_citas/lista_espera_runner.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "app/modules/gestion_agenda_citas/models/lista_espera.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "app/modules/gestion_agenda_citas/repositories/lista_espera.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "app/modules/gestion_agenda_citas/schemas/lista_espera.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "app/modules/gestion_agenda_citas/services/citas.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "app/modules/gestion_agenda_citas/services/configuracion.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "app/modules/gestion_agenda_citas/services/lista_espera.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "app/modules/gestion_agenda_citas/services/lista_espera_notificaciones.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "app/modules/gestion_agenda_citas/services/reservas.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "app/modules/gestion_agenda_citas/services/service.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "app/modules/gestion_historial_clinico/api/mediciones.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "app/modules/gestion_historial_clinico/api/router.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "app/modules/gestion_historial_clinico/models/mediciones.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "app/modules/gestion_historial_clinico/models/models.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "app/modules/gestion_historial_clinico/repositories/informacion_autorizada.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "app/modules/gestion_historial_clinico/repositories/mediciones.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "app/modules/gestion_historial_clinico/repositories/repository.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "app/modules/gestion_historial_clinico/schemas/mediciones.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "app/modules/gestion_historial_clinico/schemas/schemas.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "app/modules/gestion_historial_clinico/services/informacion_autorizada.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "app/modules/gestion_historial_clinico/services/mediciones.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "app/modules/gestion_historial_clinico/services/service.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "app/modules/notificaciones_push/orquestacion.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "app/modules/notificaciones_push/schemas/http.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "app/modules/notificaciones_push/services/worker_fcm.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "database/tenant_migrations/000_preflight_lista_espera.sql"
+      },
+      {
+        "estado": "A",
+        "archivo": "database/tenant_migrations/000_preflight_mediciones.sql"
+      },
+      {
+        "estado": "A",
+        "archivo": "database/tenant_migrations/999_verify_lista_espera.sql"
+      },
+      {
+        "estado": "A",
+        "archivo": "database/tenant_migrations/999_verify_mediciones.sql"
+      },
+      {
+        "estado": "M",
+        "archivo": "database/tenant_migrations/manifest.json"
+      },
+      {
+        "estado": "A",
+        "archivo": "database/tenant_migrations/versions/20261208000000_lista_espera.sql"
+      },
+      {
+        "estado": "A",
+        "archivo": "database/tenant_migrations/versions/20261209000000_mediciones_oftalmologicas.sql"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/LISTA_ESPERA_BACKEND.md"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/MEDICIONES_OFTALMOLOGICAS_BACKEND.md"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/lista_espera_contratos.json"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/mediciones_oftalmologicas_contratos.json"
+      },
+      {
+        "estado": "A",
+        "archivo": "scripts/run_backend_tests.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "scripts/saas/provision_tenant.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "tests/lista_espera_support.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "tests/test_cu15_consulta_clinica.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "tests/test_cu18_examenes_resultados.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "tests/test_cu25_informacion_clinica_autorizada.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "tests/test_cu31_tenant_migrator.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "tests/test_cu36_i1_ledger_restore.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "tests/test_cu38_catalogo.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "tests/test_cu3c52_revocacion_global_push.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "tests/test_cu3c5_worker_fcm_push.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "tests/test_lista_espera.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "tests/test_lista_espera_api.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "tests/test_lista_espera_postgres.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "tests/test_mediciones_oftalmologicas.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "tests/test_mediciones_oftalmologicas_api.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "tests/test_mediciones_oftalmologicas_postgres.py"
+      },
+      {
+        "estado": "M",
+        "archivo": "tests/test_notificaciones_push_persistence.py"
+      }
+    ],
+    "cambios_cierre_pendientes": [],
+    "respaldos": [
+      "refs/heads/respaldo/dev-jerez-antes-cu39 1c36b4e28ef97f420c061ccc2385be14b80b437a",
+      "refs/heads/respaldo/dev-jerez-pre-sprint5-20261208 26d46db29e61961fa9c0ce5467ff8da21d1460d2"
+    ],
+    "stashes": [
+      "258d11760ec9af0c913c640313f6d0bba6a17b72",
+      "1cddffba1d11a3854ab80ad91c0d182ab9a7e802",
+      "b6bcc42e3a8652cbac31aa6f30ee9a89facbec6c"
+    ],
+    "referencia_salet_disponible": "50f84118535c0003c8d0f3abd1f423c18322ac33",
+    "main_local_preservado": "2e97a07b5464b0047d58abf62b042aeadaa96303",
+    "base_referencia": "origin/main local, sin fetch"
+  },
+  "web": {
+    "base_main_sprint4": "2151080590bc5c18b72e6d8df24d502049f65786",
+    "head_antes_commit_cierre": "2be485eb935ff972fa583a3e6815895a470d42be",
+    "rama": "dev-jerez",
+    "commits_desde_main": [
+      {
+        "hash": "c2d07c25f33db592b05e839bd66d905d9020263a",
+        "autor": "jerezsuarezmiguelangel011-max",
+        "titulo": "feat(sprint5): implementar interfaz web de lista de espera"
+      },
+      {
+        "hash": "c7d80e53960fbcbb95c42d8bc974522b29b71138",
+        "autor": "jerezsuarezmiguelangel011-max",
+        "titulo": "feat(sprint5): implementar interfaz web de mediciones oftalmologicas"
+      },
+      {
+        "hash": "2be485eb935ff972fa583a3e6815895a470d42be",
+        "autor": "jerezsuarezmiguelangel011-max",
+        "titulo": "fix(sprint5): retirar dependencia de agenda para mediciones clinicas"
+      }
+    ],
+    "archivos_desde_main": [
+      {
+        "estado": "M",
+        "archivo": ".gitignore"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/LISTA_ESPERA_WEB.md"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/MEDICIONES_OFTALMOLOGICAS_WEB.md"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/lista-espera-confirmacion.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/lista-espera-detalle.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/lista-espera-movil-tabla.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/lista-espera-movil.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/lista-espera-ofertas.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/lista-espera-solicitudes.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/mediciones/OD-OI-dos-consultas.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/mediciones/autorizacion.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/mediciones/evolucion.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/mediciones/formulario.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/mediciones/postgresql.json"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/mediciones/registro.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/mediciones/responsive.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/mediciones/versiones.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "e2e/lista-espera.spec.ts"
+      },
+      {
+        "estado": "A",
+        "archivo": "e2e/lista_espera_backend.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "playwright.lista-espera.config.ts"
+      },
+      {
+        "estado": "A",
+        "archivo": "scripts/mediciones_backend_local.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "scripts/mediciones_integracion.cjs"
+      },
+      {
+        "estado": "M",
+        "archivo": "src/app/app.routes.ts"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/core/guards/lista-espera.guard.ts"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/core/guards/mediciones.guard.ts"
+      },
+      {
+        "estado": "M",
+        "archivo": "src/app/core/services/navegacion.service.ts"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/features/agenda-citas/lista-espera/components/detalle-lista-espera/detalle-lista-espera.css"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/features/agenda-citas/lista-espera/components/detalle-lista-espera/detalle-lista-espera.html"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/features/agenda-citas/lista-espera/components/detalle-lista-espera/detalle-lista-espera.ts"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/features/agenda-citas/lista-espera/components/indicadores-lista-espera/indicadores-lista-espera.ts"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/features/agenda-citas/lista-espera/lista-espera.testing.ts"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/features/agenda-citas/lista-espera/models/lista-espera.models.ts"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/features/agenda-citas/lista-espera/pages/lista-espera/lista-espera.css"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/features/agenda-citas/lista-espera/pages/lista-espera/lista-espera.html"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/features/agenda-citas/lista-espera/pages/lista-espera/lista-espera.spec.ts"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/features/agenda-citas/lista-espera/pages/lista-espera/lista-espera.ts"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/features/agenda-citas/lista-espera/services/lista-espera-acceso.service.spec.ts"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/features/agenda-citas/lista-espera/services/lista-espera-acceso.service.ts"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/features/agenda-citas/lista-espera/services/lista-espera.service.spec.ts"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/features/agenda-citas/lista-espera/services/lista-espera.service.ts"
+      },
+      {
+        "estado": "M",
+        "archivo": "src/app/features/gestion-historial-clinico/casos-uso/cu13-consultar-historial-clinico/components/consulta-clinica-card/consulta-clinica-card.html"
+      },
+      {
+        "estado": "M",
+        "archivo": "src/app/features/gestion-historial-clinico/casos-uso/cu13-consultar-historial-clinico/components/consulta-clinica-card/consulta-clinica-card.ts"
+      },
+      {
+        "estado": "M",
+        "archivo": "src/app/features/gestion-historial-clinico/casos-uso/cu13-consultar-historial-clinico/pages/consultar-historial-clinico/consultar-historial-clinico.html"
+      },
+      {
+        "estado": "M",
+        "archivo": "src/app/features/gestion-historial-clinico/casos-uso/cu15-registrar-consulta-clinica/models/consulta-clinica.models.ts"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/features/gestion-historial-clinico/mediciones/components/formulario-mediciones.ts"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/features/gestion-historial-clinico/mediciones/components/grafico-evolucion.ts"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/features/gestion-historial-clinico/mediciones/mediciones.spec.ts"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/features/gestion-historial-clinico/mediciones/models/mediciones.models.ts"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/features/gestion-historial-clinico/mediciones/pages/mediciones.css"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/features/gestion-historial-clinico/mediciones/pages/mediciones.html"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/features/gestion-historial-clinico/mediciones/pages/mediciones.ts"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/features/gestion-historial-clinico/mediciones/services/mediciones-acceso.service.ts"
+      },
+      {
+        "estado": "A",
+        "archivo": "src/app/features/gestion-historial-clinico/mediciones/services/mediciones.service.ts"
+      }
+    ],
+    "cambios_cierre_pendientes": [],
+    "respaldos": [],
+    "stashes": [
+      "a8aa81f18c0e7a6467af18ecf49fb585038fdc1f",
+      "6728480531c47b89b62fbd3f5cfb876171f14b10",
+      "704bfd034c24da2f9cd4a20e98849d0f0cdd0d50"
+    ],
+    "referencia_salet_disponible": "2151080590bc5c18b72e6d8df24d502049f65786",
+    "main_local_preservado": "637ac0e376652558896f791458a7a6e0c8bb4de0",
+    "base_referencia": "origin/main local, sin fetch"
+  },
+  "mobile": {
+    "base_main_sprint4": "5cae49b48f8d7d5ce7721467fe12207b6d875026",
+    "head_antes_commit_cierre": "121ad0d2d9dece1fc1ae2e406006282bff832b57",
+    "rama": "dev-jerez",
+    "commits_desde_main": [
+      {
+        "hash": "514be9ec0bf9dd3b3bda7cffed1cabd2b9c0fadf",
+        "autor": "jerezsuarezmiguelangel011-max",
+        "titulo": "feat(sprint5): implementar lista de espera en aplicacion movil"
+      },
+      {
+        "hash": "fc247f681f70cc0bec070864df12d3d7717b4c24",
+        "autor": "jerezsuarezmiguelangel011-max",
+        "titulo": "test(sprint5): validar cierre integral de lista de espera"
+      },
+      {
+        "hash": "121ad0d2d9dece1fc1ae2e406006282bff832b57",
+        "autor": "jerezsuarezmiguelangel011-max",
+        "titulo": "feat(sprint5): implementar mediciones oftalmologicas en aplicacion movil"
+      }
+    ],
+    "archivos_desde_main": [
+      {
+        "estado": "A",
+        "archivo": "docs/LISTA_ESPERA_MOBILE.md"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/LISTA_ESPERA_VALIDACION_INTEGRAL.md"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/MEDICIONES_OFTALMOLOGICAS_MOBILE.md"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/angular-reasignaciones.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/angular-solicitudes.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/A-angular-final.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/A-angular-lectura.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/A-angular-ofertas.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/A-angular-reasignaciones.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/A-angular-solicitudes.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/A-flutter-aceptacion-siguiente.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/A-flutter-oferta-inicial.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/A-flutter-rechazo.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/A-postgresql.json"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/B-angular-final.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/B-angular-ofertas.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/B-angular-reasignaciones.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/B-angular-solicitudes.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/B-flutter-aceptacion-siguiente.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/B-flutter-expirada-runner.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/B-flutter-oferta-inicial.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/B-postgresql.json"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/B-runner.json"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/C-angular-final.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/C-angular-ofertas.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/C-angular-reasignaciones.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/C-angular-solicitudes.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/C-flutter-oferta-inicial.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/C-flutter-rechazo.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/C-postgresql.json"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/D-admin-angular-cancelar.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/D-admin-angular-final.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/D-admin-angular-ofertas.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/D-admin-angular-reasignaciones.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/D-admin-angular-solicitudes.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/D-admin-flutter-aceptacion-siguiente.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/D-admin-flutter-cu39-oferta-obsoleta.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/D-admin-flutter-oferta-inicial.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/D-admin-postgresql.json"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/D-paciente-angular-final.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/D-paciente-angular-ofertas.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/D-paciente-angular-reasignaciones.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/D-paciente-angular-solicitudes.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/D-paciente-flutter-aceptacion-siguiente.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/D-paciente-flutter-cancelacion.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/D-paciente-flutter-cu39-sin-ofertas-obsoletas.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/D-paciente-flutter-oferta-inicial.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/D-paciente-postgresql.json"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/resultados.json"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/integral/seguridad-http.json"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/mediciones/http-evolucion.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/mediciones/http-mis-mediciones.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/mediciones/http-resultados.json"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/mediciones/http-tras-revocacion.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/mobile-01-sin-disponibilidad.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/mobile-02-formulario.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/mobile-03-solicitud-activa.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/mobile-04-oferta-contador.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/mobile-05-aceptacion.png"
+      },
+      {
+        "estado": "A",
+        "archivo": "docs/evidencias/mobile-06-cita-asignada.png"
+      },
+      {
+        "estado": "M",
+        "archivo": "lib/features/citas/pages/agendar_cita_view.dart"
+      },
+      {
+        "estado": "M",
+        "archivo": "lib/features/citas/pages/citas_page.dart"
+      },
+      {
+        "estado": "M",
+        "archivo": "lib/features/home/pages/main_navigation_page.dart"
+      },
+      {
+        "estado": "M",
+        "archivo": "lib/features/informacion_clinica/pages/consulta_clinica_detalle_page.dart"
+      },
+      {
+        "estado": "M",
+        "archivo": "lib/features/informacion_clinica/pages/informacion_clinica_page.dart"
+      },
+      {
+        "estado": "A",
+        "archivo": "lib/features/lista_espera/controllers/lista_espera_controller.dart"
+      },
+      {
+        "estado": "A",
+        "archivo": "lib/features/lista_espera/models/lista_espera_models.dart"
+      },
+      {
+        "estado": "A",
+        "archivo": "lib/features/lista_espera/pages/mis_solicitudes_page.dart"
+      },
+      {
+        "estado": "A",
+        "archivo": "lib/features/lista_espera/pages/oferta_cita_detalle_page.dart"
+      },
+      {
+        "estado": "A",
+        "archivo": "lib/features/lista_espera/pages/registro_lista_espera_page.dart"
+      },
+      {
+        "estado": "A",
+        "archivo": "lib/features/lista_espera/services/lista_espera_service.dart"
+      },
+      {
+        "estado": "A",
+        "archivo": "lib/features/lista_espera/widgets/espera_ui.dart"
+      },
+      {
+        "estado": "A",
+        "archivo": "lib/features/mediciones_oftalmologicas/models/mediciones_models.dart"
+      },
+      {
+        "estado": "A",
+        "archivo": "lib/features/mediciones_oftalmologicas/pages/mis_mediciones_page.dart"
+      },
+      {
+        "estado": "A",
+        "archivo": "lib/features/mediciones_oftalmologicas/services/mediciones_service.dart"
+      },
+      {
+        "estado": "A",
+        "archivo": "lib/features/mediciones_oftalmologicas/widgets/grafico_evolucion.dart"
+      },
+      {
+        "estado": "A",
+        "archivo": "lib/features/notificaciones/models/destino_oferta.dart"
+      },
+      {
+        "estado": "M",
+        "archivo": "lib/features/notificaciones/models/notificacion_models.dart"
+      },
+      {
+        "estado": "M",
+        "archivo": "lib/features/notificaciones/pages/notificaciones_page.dart"
+      },
+      {
+        "estado": "M",
+        "archivo": "lib/features/notificaciones/services/local_push_notifications.dart"
+      },
+      {
+        "estado": "M",
+        "archivo": "lib/features/notificaciones/services/push_coordinator.dart"
+      },
+      {
+        "estado": "M",
+        "archivo": "lib/features/notificaciones/services/push_transport.dart"
+      },
+      {
+        "estado": "M",
+        "archivo": "lib/main.dart"
+      },
+      {
+        "estado": "A",
+        "archivo": "scripts/lista_espera_backend_local.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "scripts/lista_espera_runner_local.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "scripts/lista_espera_seguridad_local.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "scripts/lista_espera_validacion_local.py"
+      },
+      {
+        "estado": "A",
+        "archivo": "scripts/validar_lista_espera_angular.cjs"
+      },
+      {
+        "estado": "A",
+        "archivo": "scripts/verificar_lista_espera_angular_integral.cjs"
+      },
+      {
+        "estado": "M",
+        "archivo": "test/features/chatbot/propuesta_agendamiento_test.dart"
+      },
+      {
+        "estado": "M",
+        "archivo": "test/features/citas/citas_page_test.dart"
+      },
+      {
+        "estado": "M",
+        "archivo": "test/features/informacion_clinica/informacion_clinica_page_test.dart"
+      },
+      {
+        "estado": "A",
+        "archivo": "test/features/lista_espera/lista_espera_cierre_integral_test.dart"
+      },
+      {
+        "estado": "A",
+        "archivo": "test/features/lista_espera/lista_espera_controller_test.dart"
+      },
+      {
+        "estado": "A",
+        "archivo": "test/features/lista_espera/lista_espera_http_real_test.dart"
+      },
+      {
+        "estado": "A",
+        "archivo": "test/features/lista_espera/lista_espera_models_test.dart"
+      },
+      {
+        "estado": "A",
+        "archivo": "test/features/lista_espera/lista_espera_pages_test.dart"
+      },
+      {
+        "estado": "A",
+        "archivo": "test/features/lista_espera/lista_espera_service_test.dart"
+      },
+      {
+        "estado": "A",
+        "archivo": "test/features/lista_espera/notificaciones_oferta_test.dart"
+      },
+      {
+        "estado": "A",
+        "archivo": "test/features/lista_espera/soporte_lista.dart"
+      },
+      {
+        "estado": "A",
+        "archivo": "test/features/mediciones_oftalmologicas/contratos.json"
+      },
+      {
+        "estado": "A",
+        "archivo": "test/features/mediciones_oftalmologicas/mediciones_http_real_test.dart"
+      },
+      {
+        "estado": "A",
+        "archivo": "test/features/mediciones_oftalmologicas/mediciones_test.dart"
+      }
+    ],
+    "cambios_cierre_pendientes": [
+      "?? docs/INVENTARIO_INTEGRACION_SPRINT5.json",
+      "?? docs/MEDICIONES_OFTALMOLOGICAS_VALIDACION_INTEGRAL.md",
+      "?? docs/evidencias/mediciones-integral/",
+      "?? scripts/mediciones_integral_angular.cjs",
+      "?? scripts/mediciones_integral_backend.py",
+      "?? scripts/mediciones_integral_seguridad.py",
+      "?? test/features/mediciones_oftalmologicas/mediciones_integral_test.dart",
+      "?? test_driver/"
+    ],
+    "respaldos": [
+      "refs/heads/respaldo/dev-jerez-antes-cu39 81f27b886ced8e6711732bbbeee44689d5cd1eec",
+      "refs/heads/respaldo/dev-jerez-pre-sprint5-20261208 418077f495391dbf0fd4153fe3dfc66678519c55"
+    ],
+    "stashes": [
+      "c47007fc15f18727f123537ad5792be2d6003fe2"
+    ],
+    "referencia_salet_disponible": "5cae49b48f8d7d5ce7721467fe12207b6d875026",
+    "main_local_preservado": "fa59f4041d4d441f78ec06d9e5bca3810dc874c4",
+    "base_referencia": "origin/main local, sin fetch"
+  },
+  "manifiesto": {
+    "version_provisional": "v11-sprint5-mediciones-oftalmologicas",
+    "migraciones": [
+      {
+        "version": "20261007211200",
+        "name": "crear_pago_y_pago_detalle",
+        "path": "versions/20261007211200_crear_pago_y_pago_detalle.sql",
+        "sha256": "0cd6d280e684b6141d7fa58192aa9f1b7e3b47171e3d461fb591ae868f6393bd",
+        "source_md5": "9bfa3a9238089cdd7569b5b918626c35",
+        "transaction": "runner"
+      },
+      {
+        "version": "20261007211247",
+        "name": "ajustar_indices_pago",
+        "path": "versions/20261007211247_ajustar_indices_pago.sql",
+        "sha256": "d91dcb06fdf6b1376d5aff6bb4d5dbada01ada7dc6bed1e517d897a656237e2a",
+        "source_md5": "c693ef2c4c0b0c8d736bbf4fc76eaee8",
+        "normalized_eof_newline": true,
+        "transaction": "runner"
+      },
+      {
+        "version": "20261019000000",
+        "name": "cu31_pagos_administrativos_resend",
+        "path": "../../db/cu31_pagos_administrativos_resend.sql",
+        "sha256": "81b50e7bf454d359b82568964fac2f129fc06570c488edc537247cbb2a8a181d",
+        "transaction": "script_idempotent"
+      },
+      {
+        "version": "20261031000000",
+        "name": "cu32_cu33_planes_cuotas",
+        "path": "versions/20261031000000_cu32_cu33_planes_cuotas.sql",
+        "sha256": "625fd5caef7f39bea228e7019145826839891ebfec00c8c07b91c6742e01e312",
+        "transaction": "runner"
+      },
+      {
+        "version": "20261116000000",
+        "name": "cu36_ajustes_pago",
+        "path": "versions/20261116000000_cu36_ajustes_pago.sql",
+        "sha256": "31580281acc776fc8b9c0e583624cd72c790e77cdf147e33144734ef131f7f4b",
+        "transaction": "runner"
+      },
+      {
+        "version": "20261117000000",
+        "name": "cu36_webhooks_huerfanos",
+        "path": "versions/20261117000000_cu36_webhooks_huerfanos.sql",
+        "sha256": "6d5e5cc8623a79c25140a7070fd522842f974b9c9063786b4d82902f20bb33e1",
+        "transaction": "runner"
+      },
+      {
+        "version": "20261121000000",
+        "name": "cu3c2_notificaciones_push",
+        "path": "versions/20261121000000_cu3c2_notificaciones_push.sql",
+        "sha256": "4e0cb1de5fa9b6b13e5f22b8d3da372fbdeac2d5c2b58d7aff5efc90d22556d2",
+        "transaction": "runner"
+      },
+      {
+        "version": "20261122000000",
+        "name": "cu3c5_worker_fcm_push",
+        "path": "versions/20261122000000_cu3c5_worker_fcm_push.sql",
+        "sha256": "d769152308bed9a3086adae694e23edf859295e20828fc2478025d16db7897a9",
+        "transaction": "runner"
+      },
+      {
+        "version": "20261123000000",
+        "name": "cu3c52_revocacion_global_push",
+        "path": "versions/20261123000000_cu3c52_revocacion_global_push.sql",
+        "sha256": "8121316a6ef3b8bfc37e71daa4d555bbcdac26539eb50af81d0adebc94fd73ef",
+        "transaction": "runner"
+      },
+      {
+        "version": "20261208000000",
+        "name": "lista_espera",
+        "path": "versions/20261208000000_lista_espera.sql",
+        "sha256": "8f5a521b1544a9ddccf2990228ec2753ecc2c38d9b282a2b101f02b409531376",
+        "transaction": "runner"
+      },
+      {
+        "version": "20261209000000",
+        "name": "mediciones_oftalmologicas",
+        "path": "versions/20261209000000_mediciones_oftalmologicas.sql",
+        "sha256": "7dbd62e5d9a816c70c0cb70ad6004f7a32d5111b4bc48b670da1f8e3c9407995",
+        "transaction": "runner"
+      }
+    ]
+  },
+  "nota": "El hash móvil es el padre del commit de cierre que contiene este inventario. El informe final registra ese commit. Se listan los commits reales de la rama y sus autores, sin atribuir los ajenos a Miguel. Las referencias Salet son locales, sin fetch ni comparación que pruebe conflictos reales."
+}
