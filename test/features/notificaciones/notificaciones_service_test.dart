@@ -174,6 +174,58 @@ void main() {
     ]);
   });
 
+  test(
+    'consulta y actualiza la preferencia independiente de medicamentos',
+    () async {
+      var writes = 0;
+      final service = NotificacionesService(
+        client: MockClient((request) async {
+          if (request.method == 'GET') {
+            expect(request.url.path, '/notificaciones/preferencias');
+            return http.Response(
+              jsonEncode({
+                'push_habilitado': true,
+                'citas_creadas': true,
+                'citas_confirmadas': true,
+                'citas_reprogramadas': true,
+                'citas_canceladas': true,
+                'recordatorios': true,
+                'recordatorios_medicamentos': false,
+                'fecha_actualizacion': '2026-12-09T12:00:00Z',
+              }),
+              200,
+            );
+          }
+          writes++;
+          expect(request.method, 'PUT');
+          expect(jsonDecode(request.body), {
+            'recordatorios_medicamentos': true,
+          });
+          return http.Response(
+            jsonEncode({
+              'push_habilitado': true,
+              'citas_creadas': true,
+              'citas_confirmadas': true,
+              'citas_reprogramadas': true,
+              'citas_canceladas': true,
+              'recordatorios': true,
+              'recordatorios_medicamentos': true,
+              'fecha_actualizacion': '2026-12-09T12:01:00Z',
+            }),
+            200,
+          );
+        }),
+      );
+      final inicial = await service.obtenerPreferencias();
+      expect(inicial.recordatoriosMedicamentos, isFalse);
+      final actualizada = await service.actualizarPreferencias({
+        'recordatorios_medicamentos': true,
+      });
+      expect(actualizada.recordatoriosMedicamentos, isTrue);
+      expect(writes, 1);
+    },
+  );
+
   test('expone 403 sin filtrar token en el error', () async {
     const fcm = 'fcm-token-sintetico-00000000000000000001';
     final service = NotificacionesService(

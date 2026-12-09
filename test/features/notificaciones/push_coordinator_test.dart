@@ -196,6 +196,49 @@ void main() {
       expect(coordinator.takePendingCitaId(), isNull);
     },
   );
+
+  test(
+    'abre Mis tratamientos desde la ruta allowlisted del recordatorio real',
+    () async {
+      await coordinator.initialize();
+      final opened = <bool>[];
+      coordinator.openedTreatmentReminders.listen(opened.add);
+      transport.opened.add(
+        const PushMessage(
+          messageId: 'recordatorio-medicamento-1',
+          data: {
+            'ruta': '/seguimiento-tratamientos/mios',
+            'pantalla': 'tratamientos',
+          },
+        ),
+      );
+      transport.opened.add(
+        const PushMessage(
+          data: {
+            'ruta': 'https://sitio-no-confiable.example',
+            'pantalla': 'perfil',
+          },
+        ),
+      );
+      await pumpEventQueue();
+      expect(opened, [true]);
+    },
+  );
+
+  test(
+    'conserva un recordatorio abierto antes de montar la navegación',
+    () async {
+      transport.initialMessage = const PushMessage(
+        data: {
+          'ruta': '/seguimiento-tratamientos/mios',
+          'pantalla': 'tratamientos',
+        },
+      );
+      await coordinator.initialize();
+      expect(coordinator.takePendingTreatmentReminder(), isTrue);
+      expect(coordinator.takePendingTreatmentReminder(), isFalse);
+    },
+  );
 }
 
 class FakeTransport implements PushTransport {

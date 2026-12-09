@@ -9,6 +9,7 @@ import '../../citas/models/cita_models.dart';
 import '../../citas/services/agenda_service.dart';
 import '../../citas/widgets/citas_ui.dart';
 import '../../informacion_clinica/pages/informacion_clinica_page.dart';
+import '../../seguimiento_tratamientos/pages/mis_tratamientos_page.dart';
 import '../../perfil_paciente/models/mi_perfil_paciente.dart';
 import '../../perfil_paciente/services/paciente_service.dart';
 
@@ -43,6 +44,7 @@ class InicioPage extends StatefulWidget {
     this.onVerMisCitas,
     this.onVerPagos,
     this.onVerInformacionClinica,
+    this.onVerMisTratamientos,
     this.onVerCatalogo,
     this.onAbrirChatbot,
     this.onAbrirChatVoz,
@@ -71,6 +73,7 @@ class InicioPage extends StatefulWidget {
 
   /// Abre la información clínica de la clínica.
   final VoidCallback? onVerInformacionClinica;
+  final VoidCallback? onVerMisTratamientos;
   final VoidCallback? onVerCatalogo;
 
   /// Abre el asistente virtual en modalidad escrita.
@@ -704,6 +707,17 @@ class InicioPageState extends State<InicioPage> {
     );
   }
 
+  void _abrirMisTratamientos() {
+    final callback = widget.onVerMisTratamientos;
+    if (callback != null) {
+      callback();
+      return;
+    }
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(builder: (_) => const MisTratamientosPage()),
+    );
+  }
+
   /// Abre el chat escrito. No crea conversación ni usa el micrófono todavía.
   void _abrirChatbot() {
     final VoidCallback? callback = widget.onAbrirChatbot;
@@ -829,6 +843,15 @@ class InicioPageState extends State<InicioPage> {
               ),
             ),
           ],
+        ),
+        const SizedBox(height: 12),
+        _AccionRapida(
+          clave: 'inicio-accion-mis-tratamientos',
+          icono: Icons.medication_outlined,
+          titulo: 'Mis tratamientos',
+          subtitulo: 'Horarios y cumplimiento',
+          color: CitasColores.verde,
+          onTap: _abrirMisTratamientos,
         ),
         const SizedBox(height: 12),
         _AccionRapida(

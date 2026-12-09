@@ -92,6 +92,7 @@ class PushCoordinator {
   final String _platform;
   final _foregroundController = StreamController<PushMessage>.broadcast();
   final _openController = StreamController<int>.broadcast();
+  final _openTreatmentsController = StreamController<bool>.broadcast();
   final Set<String> _seenMessages = <String>{};
   StreamSubscription<String>? _tokenSubscription;
   StreamSubscription<PushMessage>? _foregroundSubscription;
@@ -99,15 +100,23 @@ class PushCoordinator {
   bool _initialized = false;
   bool _activating = false;
   int? _pendingCitaId;
+  bool _pendingTreatmentReminder = false;
 
   Stream<PushMessage> get foregroundMessages => _foregroundController.stream;
   Stream<int> get openedCitaIds => _openController.stream;
+  Stream<bool> get openedTreatmentReminders => _openTreatmentsController.stream;
   bool get initialized => _initialized;
 
   int? takePendingCitaId() {
     final value = _pendingCitaId;
     _pendingCitaId = null;
     return value;
+  }
+
+  bool takePendingTreatmentReminder() {
+    final pending = _pendingTreatmentReminder;
+    _pendingTreatmentReminder = false;
+    return pending;
   }
 
   Future<bool> initialize() async {
@@ -211,6 +220,14 @@ class PushCoordinator {
 
   void _openSafely(PushMessage message) {
     if (_isDuplicate(message)) return;
+    if (message.esRecordatorioMedicamento) {
+      if (_openTreatmentsController.hasListener) {
+        _openTreatmentsController.add(true);
+      } else {
+        _pendingTreatmentReminder = true;
+      }
+      return;
+    }
     final citaId = message.citaId;
     if (citaId == null) return;
     if (_openController.hasListener) {

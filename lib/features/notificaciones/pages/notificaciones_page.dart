@@ -1,13 +1,21 @@
 import 'package:flutter/material.dart';
 
 import '../../citas/pages/cita_detalle_page.dart';
+import '../../seguimiento_tratamientos/pages/mis_tratamientos_page.dart';
+import '../../seguimiento_tratamientos/services/seguimiento_tratamientos_service.dart';
 import '../models/notificacion_models.dart';
 import '../services/notificaciones_service.dart';
 
 class NotificacionesPage extends StatefulWidget {
-  const NotificacionesPage({super.key, this.service, this.onSesionInvalida});
+  const NotificacionesPage({
+    super.key,
+    this.service,
+    this.onSesionInvalida,
+    this.servicioSeguimiento,
+  });
   final NotificacionesService? service;
   final Future<void> Function()? onSesionInvalida;
+  final SeguimientoTratamientosService? servicioSeguimiento;
 
   @override
   State<NotificacionesPage> createState() => NotificacionesPageState();
@@ -19,6 +27,7 @@ class NotificacionesPageState extends State<NotificacionesPage> {
   List<NotificacionPaciente> _items = const [];
   PreferenciasNotificacion? _preferencias;
   bool _cargando = true;
+  bool _actualizandoPreferencia = false;
   String? _error;
 
   @override
@@ -66,7 +75,16 @@ class NotificacionesPageState extends State<NotificacionesPage> {
       }
       final citaId = item.citaIdNavegable;
       if (!mounted) return;
-      if (citaId != null) {
+      if (item.esRecordatorioMedicamento) {
+        await Navigator.of(context).push<void>(
+          MaterialPageRoute(
+            builder: (_) => MisTratamientosPage(
+              service: widget.servicioSeguimiento,
+              onSesionInvalida: widget.onSesionInvalida,
+            ),
+          ),
+        );
+      } else if (citaId != null) {
         await Navigator.of(context).push<void>(
           MaterialPageRoute(
             builder: (_) => CitaDetallePage(
@@ -94,6 +112,8 @@ class NotificacionesPageState extends State<NotificacionesPage> {
   }
 
   Future<void> _cambiar(String campo, bool valor) async {
+    if (_actualizandoPreferencia) return;
+    setState(() => _actualizandoPreferencia = true);
     try {
       final preferencias = await _service.actualizarPreferencias({
         campo: valor,
@@ -102,10 +122,15 @@ class NotificacionesPageState extends State<NotificacionesPage> {
         setState(() => _preferencias = preferencias);
       }
     } on NotificacionesException catch (error) {
+      if (error.statusCode == 401) {
+        await widget.onSesionInvalida?.call();
+      }
       if (mounted) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(error.message)));
       }
+    } finally {
+      if (mounted) setState(() => _actualizandoPreferencia = false);
     }
   }
 
@@ -153,12 +178,29 @@ class NotificacionesPageState extends State<NotificacionesPage> {
                       SwitchListTile(
                         title: const Text('Notificaciones push'),
                         value: _preferencias!.pushHabilitado,
-                        onChanged: (v) => _cambiar('push_habilitado', v),
+                        onChanged: _actualizandoPreferencia
+                            ? null
+                            : (v) => _cambiar('push_habilitado', v),
                       ),
                       SwitchListTile(
                         title: const Text('Recordatorios de citas'),
                         value: _preferencias!.recordatorios,
-                        onChanged: (v) => _cambiar('recordatorios', v),
+                        onChanged: _actualizandoPreferencia
+                            ? null
+                            : (v) => _cambiar('recordatorios', v),
+                      ),
+                      SwitchListTile(
+                        key: const Key(
+                          'preferencia-recordatorios-medicamentos',
+                        ),
+                        title: const Text('Recordatorios de medicamentos'),
+                        subtitle: const Text(
+                          'Avisos sobre tus aplicaciones programadas.',
+                        ),
+                        value: _preferencias!.recordatoriosMedicamentos,
+                        onChanged: _actualizandoPreferencia
+                            ? null
+                            : (v) => _cambiar('recordatorios_medicamentos', v),
                       ),
                     ],
                   ),

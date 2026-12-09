@@ -24,6 +24,12 @@ class PushMessage {
     }
     return null;
   }
+
+  /// El worker incluye solamente estos datos de navegación allowlisted para
+  /// RECORDATORIO_MEDICAMENTO. No se inventan IDs de recurso en la app.
+  bool get esRecordatorioMedicamento =>
+      data['pantalla'] == 'tratamientos' &&
+      data['ruta'] == '/seguimiento-tratamientos/mios';
 }
 
 abstract interface class PushTransport {

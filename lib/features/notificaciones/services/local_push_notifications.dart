@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
@@ -8,6 +10,11 @@ class LocalPushNotifications {
 
   static final FlutterLocalNotificationsPlugin _plugin =
       FlutterLocalNotificationsPlugin();
+  static final StreamController<String> _openedPayloadController =
+      StreamController<String>.broadcast();
+
+  static Stream<String> get openedPayloads => _openedPayloadController.stream;
+  static const String treatmentPayload = 'abrir_tratamientos';
 
   static Future<void>? _initialization;
 
@@ -30,7 +37,15 @@ class LocalPushNotifications {
       ),
     );
 
-    await _plugin.initialize(settings: settings);
+    await _plugin.initialize(
+      settings: settings,
+      onDidReceiveNotificationResponse: (response) {
+        final payload = response.payload;
+        if (payload != null && payload.isNotEmpty) {
+          _openedPayloadController.add(payload);
+        }
+      },
+    );
 
     if (defaultTargetPlatform == TargetPlatform.android) {
       const channel = AndroidNotificationChannel(
@@ -88,7 +103,9 @@ class LocalPushNotifications {
           presentSound: true,
         ),
       ),
-      payload: message.citaId?.toString(),
+      payload: message.esRecordatorioMedicamento
+          ? treatmentPayload
+          : message.citaId?.toString(),
     );
   }
 

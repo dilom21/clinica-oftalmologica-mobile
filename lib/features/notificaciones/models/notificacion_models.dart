@@ -58,6 +58,11 @@ class NotificacionPaciente {
     if (valor is String) return int.tryParse(valor)?.takeIfPositive;
     return null;
   }
+
+  bool get esRecordatorioMedicamento =>
+      tipo == 'RECORDATORIO_MEDICAMENTO' ||
+      (datos?['pantalla'] == 'tratamientos' &&
+          datos?['ruta'] == '/seguimiento-tratamientos/mios');
 }
 
 extension on int? {
@@ -102,6 +107,7 @@ class PreferenciasNotificacion {
     required this.citasReprogramadas,
     required this.citasCanceladas,
     required this.recordatorios,
+    this.recordatoriosMedicamentos = false,
   });
 
   final bool pushHabilitado;
@@ -110,6 +116,7 @@ class PreferenciasNotificacion {
   final bool citasReprogramadas;
   final bool citasCanceladas;
   final bool recordatorios;
+  final bool recordatoriosMedicamentos;
 
   factory PreferenciasNotificacion.fromJson(Map<String, dynamic> json) =>
       PreferenciasNotificacion(
@@ -118,6 +125,8 @@ class PreferenciasNotificacion {
         citasConfirmadas: json['citas_confirmadas'] as bool,
         citasReprogramadas: json['citas_reprogramadas'] as bool,
         citasCanceladas: json['citas_canceladas'] as bool,
-        recordatorios: json['recordatorios'] as bool,
+        recordatorios: json['recordatorios'] as bool? ?? false,
+        recordatoriosMedicamentos:
+            json['recordatorios_medicamentos'] as bool? ?? false,
       );
 }

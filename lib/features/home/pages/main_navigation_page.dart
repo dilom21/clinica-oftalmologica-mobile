@@ -15,6 +15,7 @@ import '../../pagos/services/stripe_payment_service.dart';
 import '../../perfil_paciente/pages/perfil_page.dart';
 import '../../notificaciones/pages/notificaciones_page.dart';
 import '../../notificaciones/services/push_runtime.dart';
+import '../../seguimiento_tratamientos/pages/mis_tratamientos_page.dart';
 
 /// Contenedor principal del área autenticada (pacientes).
 ///
@@ -168,6 +169,14 @@ class _MainNavigationPageState extends State<MainNavigationPage>
     );
   }
 
+  void _abrirMisTratamientos() {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => MisTratamientosPage(onSesionInvalida: _sesionInvalida),
+      ),
+    );
+  }
+
   /// Abre el asistente compartiendo el mismo controlador de conversación.
   void _abrirChatbot({bool voz = false}) {
     Navigator.of(context).push(
@@ -221,6 +230,7 @@ class _MainNavigationPageState extends State<MainNavigationPage>
               onVerMisCitas: () => _abrirCitas(agendar: false),
               onVerPagos: () => _seleccionar(2),
               onVerInformacionClinica: _abrirInformacionClinica,
+              onVerMisTratamientos: _abrirMisTratamientos,
               onVerCatalogo: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => CatalogoPage(
