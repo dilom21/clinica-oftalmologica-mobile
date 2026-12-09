@@ -5,6 +5,10 @@ import '../models/agenda_models.dart';
 import '../models/cita_models.dart';
 import '../services/agenda_service.dart';
 import '../widgets/citas_ui.dart';
+import '../../turnos_digitales/models/turno_digital.dart';
+import '../../turnos_digitales/pages/mi_codigo_qr_page.dart';
+import '../../turnos_digitales/pages/mi_turno_page.dart';
+import '../../turnos_digitales/services/turnos_digitales_service.dart';
 
 /// Detalle real de una cita con las acciones que permite el backend:
 ///
@@ -25,6 +29,7 @@ class CitaDetallePage extends StatefulWidget {
     this.oftalmologo,
     this.clinica,
     this.agendaService,
+    this.turnosDigitalesService,
     this.onSesionInvalida,
   });
 
@@ -36,6 +41,7 @@ class CitaDetallePage extends StatefulWidget {
   final OftalmologoAgenda? oftalmologo;
   final ClinicaSesion? clinica;
   final AgendaService? agendaService;
+  final TurnosDigitalesService? turnosDigitalesService;
   final Future<void> Function()? onSesionInvalida;
 
   @override
@@ -44,6 +50,8 @@ class CitaDetallePage extends StatefulWidget {
 
 class _CitaDetallePageState extends State<CitaDetallePage> {
   late final AgendaService _agenda = widget.agendaService ?? AgendaService();
+  late final TurnosDigitalesService _turnos =
+      widget.turnosDigitalesService ?? TurnosDigitalesService();
 
   Cita? _cita;
   OftalmologoAgenda? _oftalmologo;
@@ -51,6 +59,11 @@ class _CitaDetallePageState extends State<CitaDetallePage> {
   bool _procesando = false;
   String? _errorCarga;
   bool _cambio = false;
+  TurnoPaciente? _turno;
+  bool _turnoDisponible = false;
+  bool _cargandoTurno = true;
+  String? _errorTurno;
+  int _revisionTurno = 0;
 
   @override
   void initState() {
@@ -88,6 +101,7 @@ class _CitaDetallePageState extends State<CitaDetallePage> {
         _cargando = false;
         _errorCarga = null;
       });
+      await _consultarEstadoTurno(actualizada);
     } on AgendaException catch (error) {
       if (!mounted) return;
 
@@ -114,6 +128,214 @@ class _CitaDetallePageState extends State<CitaDetallePage> {
     final Cita? cita = _cita;
     if (cita == null) return false;
     return cita.estaVigente && cita.esFutura;
+  }
+
+  bool _citaAdmiteIntentoQr(Cita cita) =>
+      cita.estado == citaProgramada || cita.estado == citaConfirmada;
+
+  bool _turnoYaAsignado(TurnoPaciente? turno) =>
+      turno != null &&
+      (turno.numero != null ||
+          turno.estado != EstadoTurnoDigital.pendienteCheckin);
+
+  Future<void> _consultarEstadoTurno(Cita cita) async {
+    final int revision = ++_revisionTurno;
+    if (mounted) {
+      setState(() {
+        _cargandoTurno = true;
+        _turnoDisponible = false;
+        _errorTurno = null;
+      });
+    }
+    try {
+      final List<TurnoPaciente> turnos = await _turnos.listarMios(cita.fecha);
+      if (!mounted || revision != _revisionTurno) return;
+      TurnoPaciente? deEstaCita;
+      for (final TurnoPaciente turno in turnos) {
+        if (turno.citaId == cita.id) {
+          deEstaCita = turno;
+          break;
+        }
+      }
+      setState(() {
+        _turno = deEstaCita;
+        _turnoDisponible = true;
+        _cargandoTurno = false;
+        _errorTurno = null;
+      });
+    } on TurnosDigitalesException catch (error) {
+      if (!mounted || revision != _revisionTurno) return;
+      if (error.statusCode == 401) {
+        await widget.onSesionInvalida?.call();
+        return;
+      }
+      setState(() {
+        _turnoDisponible = false;
+        _cargandoTurno = false;
+        _errorTurno = error.message;
+      });
+    } catch (_) {
+      if (!mounted || revision != _revisionTurno) return;
+      setState(() {
+        _turnoDisponible = false;
+        _cargandoTurno = false;
+        _errorTurno = 'No se pudo confirmar el estado de tu turno.';
+      });
+    }
+  }
+
+  Future<void> _abrirQr(Cita cita) async {
+    if (_procesando || !_turnoDisponible || _turnoYaAsignado(_turno)) return;
+    setState(() => _procesando = true);
+    try {
+      final CodigoQrTurno codigo = await _turnos.generarQr(cita.id);
+      if (!mounted) return;
+      if (codigo.citaId != cita.id ||
+          codigo.estado != EstadoTurnoDigital.pendienteCheckin) {
+        _avisar('El servidor no habilitó un QR para esta cita.');
+        await _consultarEstadoTurno(cita);
+        return;
+      }
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) => MiCodigoQrPage(
+            cita: cita,
+            oftalmologoNombre: _nombreOftalmologo(cita),
+            codigoInicial: codigo,
+            clinica: widget.clinica,
+            service: _turnos,
+            onSesionInvalida: widget.onSesionInvalida,
+          ),
+        ),
+      );
+      if (mounted) await _consultarEstadoTurno(cita);
+    } on TurnosDigitalesException catch (error) {
+      if (!mounted) return;
+      if (error.statusCode == 401) {
+        await widget.onSesionInvalida?.call();
+        return;
+      }
+      _avisar(error.message);
+      if (error.statusCode == 404 ||
+          error.statusCode == 409 ||
+          error.statusCode == 410) {
+        await _consultarEstadoTurno(cita);
+      }
+    } catch (_) {
+      if (mounted) _avisar('No se pudo obtener el código QR.');
+    } finally {
+      if (mounted) setState(() => _procesando = false);
+    }
+  }
+
+  String _nombreOftalmologo(Cita cita) =>
+      _oftalmologo?.nombreCompleto ?? 'Oftalmólogo #${cita.oftalmologoId}';
+
+  Future<void> _abrirTurno(Cita cita, TurnoPaciente turno) async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => MiTurnoPage(
+          cita: cita,
+          turnoInicial: turno,
+          oftalmologoNombre: _nombreOftalmologo(cita),
+          service: _turnos,
+          onSesionInvalida: widget.onSesionInvalida,
+        ),
+      ),
+    );
+    if (mounted) await _consultarEstadoTurno(cita);
+  }
+
+  Widget _tarjetaAccesoTurno(Cita cita) {
+    final bool asignado = _turnoYaAsignado(_turno);
+    final bool pendiente =
+        _turno?.estado == EstadoTurnoDigital.pendienteCheckin;
+    final bool puedeMostrarQr =
+        _turnoDisponible &&
+        _citaAdmiteIntentoQr(cita) &&
+        (!asignado && (_turno == null || pendiente));
+    final bool puedeConsultar = _turnoDisponible && asignado;
+    if (!puedeMostrarQr &&
+        !puedeConsultar &&
+        !_cargandoTurno &&
+        _errorTurno == null) {
+      return const SizedBox.shrink();
+    }
+
+    return TarjetaCitas(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          const Text(
+            'Turno digital',
+            style: TextStyle(
+              color: CitasColores.azulProfundo,
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            puedeConsultar
+                ? 'Tu llegada ya está registrada. Consulta el estado de tu turno.'
+                : 'Puedes solicitar el código QR para presentar tu llegada en recepción.',
+            style: const TextStyle(
+              color: CitasColores.grisTexto,
+              fontSize: 12.5,
+              height: 1.4,
+            ),
+          ),
+          if (_cargandoTurno) ...<Widget>[
+            const SizedBox(height: 12),
+            const LinearProgressIndicator(),
+          ] else if (_errorTurno != null) ...<Widget>[
+            const SizedBox(height: 10),
+            Text(
+              _errorTurno!,
+              style: const TextStyle(color: CitasColores.ambar, fontSize: 12),
+            ),
+            TextButton.icon(
+              onPressed: () => _consultarEstadoTurno(cita),
+              icon: const Icon(Icons.refresh),
+              label: const Text('Volver a consultar'),
+            ),
+          ] else if (puedeMostrarQr || puedeConsultar) ...<Widget>[
+            const SizedBox(height: 14),
+            SizedBox(
+              width: double.infinity,
+              height: 50,
+              child: FilledButton.icon(
+                onPressed: _procesando
+                    ? null
+                    : puedeConsultar
+                    ? () => _abrirTurno(cita, _turno!)
+                    : () => _abrirQr(cita),
+                icon: _procesando
+                    ? const SizedBox.square(
+                        dimension: 18,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : Icon(
+                        puedeConsultar
+                            ? Icons.confirmation_number
+                            : Icons.qr_code_2,
+                      ),
+                label: Text(
+                  puedeConsultar ? 'Consultar mi turno' : 'Mostrar código QR',
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                style: FilledButton.styleFrom(
+                  backgroundColor: CitasColores.azulProfundo,
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
   }
 
   void _avisar(String mensaje) {
@@ -207,6 +429,7 @@ class _CitaDetallePageState extends State<CitaDetallePage> {
         _procesando = false;
         _cambio = true;
       });
+      await _consultarEstadoTurno(actualizada);
       _avisar('Tu cita fue cancelada.');
     } on AgendaException catch (error) {
       if (!mounted) return;
@@ -271,6 +494,7 @@ class _CitaDetallePageState extends State<CitaDetallePage> {
         _procesando = false;
         _cambio = true;
       });
+      await _consultarEstadoTurno(actualizada);
       _avisar('Tu cita fue reprogramada.');
     } on AgendaException catch (error) {
       if (!mounted) return;
@@ -380,6 +604,7 @@ class _CitaDetallePageState extends State<CitaDetallePage> {
       );
     }
 
+    final Widget accesoTurno = _tarjetaAccesoTurno(cita);
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 28),
@@ -418,6 +643,8 @@ class _CitaDetallePageState extends State<CitaDetallePage> {
         const SizedBox(height: 14),
         _tarjetaDetalles(cita),
         const SizedBox(height: 14),
+        accesoTurno,
+        if (accesoTurno is! SizedBox) const SizedBox(height: 14),
         _tarjetaAcciones(cita),
       ],
     );
